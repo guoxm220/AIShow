@@ -1,0 +1,236 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "AIShow",
+  "version": "0.1.0",
+  "identifier": "com.simon.aishow",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "AIShow",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 920,
+        "minHeight": 620,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; frame-src 'self' data: blob:"
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": ["aishow"]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "macOS": {
+      "signingIdentity": "-"
+    },
+    "fileAssociations": [
+      {
+        "ext": ["md", "markdown"],
+        "contentTypes": ["net.daringfireball.markdown"],
+        "name": "Markdown Document",
+        "role": "Editor",
+        "rank": "Default",
+        "mimeType": "text/markdown"
+      },
+      {
+        "ext": ["json"],
+        "contentTypes": ["public.json"],
+        "name": "JSON Document",
+        "role": "Editor",
+        "rank": "Default",
+        "mimeType": "application/json"
+      },
+      {
+        "ext": ["csv"],
+        "contentTypes": ["public.comma-separated-values-text"],
+        "name": "CSV Document",
+        "role": "Editor",
+        "rank": "Default",
+        "mimeType": "text/csv"
+      },
+      {
+        "ext": ["html", "htm"],
+        "contentTypes": ["public.html"],
+        "name": "HTML Document",
+        "role": "Editor",
+        "rank": "Default",
+        "mimeType": "text/html"
+      },
+      {
+        "ext": ["txt"],
+        "contentTypes": ["public.plain-text"],
+        "name": "Plain Text Document",
+        "role": "Editor",
+        "rank": "Default",
+        "mimeType": "text/plain"
+      },
+      {
+        "ext": ["css"],
+        "contentTypes": ["public.css"],
+        "name": "CSS Source",
+        "role": "Editor",
+        "rank": "Default",
+        "mimeType": "text/css"
+      },
+      {
+        "ext": ["js", "jsx"],
+        "contentTypes": ["com.netscape.javascript-source"],
+        "name": "JavaScript Source",
+        "role": "Editor",
+        "rank": "Default"
+      },
+      {
+        "ext": ["ts", "tsx"],
+        "name": "TypeScript Source",
+        "role": "Editor",
+        "rank": "Default"
+      },
+      {
+        "ext": ["py", "pyw", "pyi"],
+        "contentTypes": ["public.python-script"],
+        "name": "Python Source",
+        "role": "Editor",
+        "rank": "Default"
+      },
+      {
+        "ext": ["java"],
+        "contentTypes": ["com.sun.java-source"],
+        "name": "Java Source",
+        "role": "Editor",
+        "rank": "Default"
+      },
+      {
+        "ext": ["c", "h", "cc", "cpp", "cxx", "hpp", "hxx"],
+        "contentTypes": [
+          "public.c-source",
+          "public.c-header",
+          "public.c-plus-plus-source",
+          "public.c-plus-plus-header"
+        ],
+        "name": "C and C++ Source",
+        "role": "Editor",
+        "rank": "Default"
+      },
+      {
+        "ext": ["rs"],
+        "name": "Rust Source",
+        "role": "Editor",
+        "rank": "Default"
+      },
+      {
+        "ext": ["sql"],
+        "name": "SQL Source",
+        "role": "Editor",
+        "rank": "Default"
+      },
+      {
+        "ext": ["xml"],
+        "contentTypes": ["public.xml"],
+        "name": "XML Document",
+        "role": "Editor",
+        "rank": "Default",
+        "mimeType": "application/xml"
+      },
+      {
+        "ext": ["yaml", "yml"],
+        "contentTypes": ["public.yaml"],
+        "name": "YAML Document",
+        "role": "Editor",
+        "rank": "Default"
+      },
+      {
+        "ext": ["docx"],
+        "contentTypes": ["org.openxmlformats.wordprocessingml.document"],
+        "name": "Word Document",
+        "role": "Viewer",
+        "rank": "Alternate",
+        "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      },
+      {
+        "ext": ["xlsx"],
+        "contentTypes": ["org.openxmlformats.spreadsheetml.sheet"],
+        "name": "Excel Workbook",
+        "role": "Viewer",
+        "rank": "Alternate",
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      },
+      {
+        "ext": ["xls"],
+        "contentTypes": ["com.microsoft.excel.xls"],
+        "name": "Excel 97-2004 Workbook",
+        "role": "Viewer",
+        "rank": "Alternate",
+        "mimeType": "application/vnd.ms-excel"
+      },
+      {
+        "ext": ["pdf"],
+        "contentTypes": ["com.adobe.pdf"],
+        "name": "PDF Document",
+        "role": "Viewer",
+        "rank": "Alternate",
+        "mimeType": "application/pdf"
+      },
+      {
+        "ext": ["png"],
+        "contentTypes": ["public.png"],
+        "name": "PNG Image",
+        "role": "Viewer",
+        "rank": "Alternate",
+        "mimeType": "image/png"
+      },
+      {
+        "ext": ["jpg", "jpeg"],
+        "contentTypes": ["public.jpeg"],
+        "name": "JPEG Image",
+        "role": "Viewer",
+        "rank": "Alternate",
+        "mimeType": "image/jpeg"
+      },
+      {
+        "ext": ["gif"],
+        "contentTypes": ["com.compuserve.gif"],
+        "name": "GIF Image",
+        "role": "Viewer",
+        "rank": "Alternate",
+        "mimeType": "image/gif"
+      },
+      {
+        "ext": ["webp"],
+        "contentTypes": ["org.webmproject.webp"],
+        "name": "WebP Image",
+        "role": "Viewer",
+        "rank": "Alternate",
+        "mimeType": "image/webp"
+      },
+      {
+        "ext": ["svg"],
+        "contentTypes": ["public.svg-image"],
+        "name": "SVG Image",
+        "role": "Viewer",
+        "rank": "Alternate",
+        "mimeType": "image/svg+xml"
+      }
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

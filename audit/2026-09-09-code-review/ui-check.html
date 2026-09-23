@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="UTF-8"><title>AIShow isolated UI check</title></head><body><div id="root"></div><script type="module">
+import {mockIPC} from '/node_modules/@tauri-apps/api/mocks.js';
+const root={id:'review-root',name:'验收文件夹',path:'/tmp/aishow-review',available:true};
+const file=name=>({name,relativePath:name,kind:'file',extension:'md',size:20,modifiedMs:null,isSymlink:false});
+window.reviewCalls=[];
+mockIPC((cmd,args)=>{
+ window.reviewCalls.push({cmd,args});
+ if(cmd==='list_roots') return [root];
+ if(cmd==='list_directory') return [file('A.md'),file('B.md')];
+ if(cmd==='take_opened_files'||cmd==='take_clipper_notices') return [];
+ if(cmd==='read_text_file') return {content:'# '+args.relativePath,revision:'r1',size:20};
+ if(cmd==='reveal_in_finder') {if(window.failReveal) throw {code:'IO_ERROR',message:'验收：文件已不存在'}; return;}
+ if(cmd==='plugin:dialog|open') return '/tmp/transient/临时 文件.md';
+ if(cmd==='open_transient_file') return {root:{id:'transient:review',name:'临时文件',path:'/tmp/transient',available:true},relativePath:'临时 文件.md',name:'临时 文件.md',extension:'md',transient:true};
+}, {shouldMockEvents:true});
+// Use this isolated browser origin only; no native application session is touched.
+localStorage.removeItem('aishow.session.v1');
+await import('/src/main.tsx');
+</script></body></html>

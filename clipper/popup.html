@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AIShow Clipper</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body data-busy="true">
+    <main class="clipper-shell">
+      <aside class="format-rail" aria-hidden="true">
+        <span>LOCAL</span>
+        <i></i>
+        <span>MD</span>
+      </aside>
+      <section class="clipper-main">
+        <header>
+          <div class="brand-mark"><span></span><span></span><span></span></div>
+          <div>
+            <strong>AIShow Clipper</strong>
+            <small>Readable web → local Markdown</small>
+          </div>
+        </header>
+
+        <div class="capture-card">
+          <div class="capture-label">NOTE TITLE</div>
+          <textarea id="note-title" rows="2" aria-label="Markdown 文件标题" placeholder="正在读取网页标题…"></textarea>
+          <div class="metadata-grid">
+            <div><span>SITE</span><strong id="site-value">—</strong></div>
+            <div><span>CONTENT</span><strong id="word-value">—</strong></div>
+            <div><span>MODE</span><strong id="mode-value">—</strong></div>
+          </div>
+          <p id="excerpt" class="excerpt">正在从页面中分离正文、元数据与来源链接。</p>
+        </div>
+
+        <div class="destination">
+          <span class="pulse"></span>
+          <div><small>DESTINATION</small><strong>AIShow / Local Clippings</strong></div>
+          <code>.md</code>
+        </div>
+
+        <div class="actions">
+          <button id="download-button" class="secondary" disabled>下载 .md</button>
+          <button id="save-button" class="primary" disabled><span>保存到 AIShow</span><b>↗</b></button>
+        </div>
+        <p id="status" class="status" role="status">正在提取正文…</p>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
