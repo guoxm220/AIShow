@@ -100,6 +100,8 @@ button:focus-visible { outline: 2px solid #e8a85e; outline-offset: -2px; }
 .tab-close { width: 20px; height: 20px; margin-right: 5px; flex: 0 0 auto; display: grid; place-items: center; border: 0; background: transparent; color: inherit; border-radius: 3px; opacity: 0; cursor: pointer; }
 .file-tab:hover .tab-close, .file-tab.active .tab-close { opacity: 1; }
 .tab-close:hover { background: #34383e; }
+.close-other-tabs { flex: 0 0 auto; padding: 0 10px; border: 0; border-left: 1px solid var(--line); background: #17191c; color: #858c94; font-size: calc(10px * var(--ui-font-scale)); cursor: pointer; }
+.close-other-tabs:hover { color: #e1e4e7; background: #23272b; }
 .tab-list-wrap { position: relative; flex: 0 0 auto; }
 .tab-list-button { width: 36px; height: 35px; display: grid; place-items: center; border: 0; border-left: 1px solid var(--line); background: #17191c; color: #747b83; cursor: pointer; }
 .tab-list-button:hover, .tab-list-button[aria-expanded="true"] { color: #e1e4e7; background: #23272b; }

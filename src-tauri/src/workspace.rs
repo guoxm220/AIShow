@@ -507,7 +507,7 @@ pub fn initialize(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>
                     let paths = event
                         .paths
                         .iter()
-                        .filter(|path| transient.files.contains(*path))
+                        .filter(|path| *path == root_path || transient.files.contains(*path))
                         .filter_map(|path| path.strip_prefix(root_path).ok())
                         .map(relative_string)
                         .collect::<HashSet<_>>()

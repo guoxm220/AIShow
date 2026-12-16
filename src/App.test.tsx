@@ -78,6 +78,42 @@ describe('workspace interaction regressions',()=>{
     await change(['A.md']); await change(['B.md']);
     await waitFor(()=>expect(calls('read_text_file').map(([,args])=>args.relativePath).sort()).toEqual(['A.md','B.md']));
   });
+  it('closes other tabs and releases transient files while keeping the active tab',async()=>{
+    await mount();
+    fireEvent.click(screen.getByTitle('临时打开文件（⌘O）'));
+    await screen.findByRole('tab',{name:/T.md/});
+    await openFile(); await openFile('B.md');
+    fireEvent.click(screen.getByRole('button',{name:'关闭其他'}));
+    await waitFor(()=>expect(screen.queryByRole('tab',{name:/A.md/})).toBeNull());
+    expect(screen.queryByRole('tab',{name:/T.md/})).toBeNull();
+    expect(screen.getByRole('tab',{name:/B.md/}).getAttribute('aria-selected')).toBe('true');
+    expect(calls('release_transient_file')[0][1]).toEqual({rootId:'transient:test',relativePath:'T.md'});
+  });
+  it('protects unsaved changes when closing other tabs',async()=>{
+    await mount(); await openFile(); await edit(); await openFile('B.md');
+    fireEvent.click(screen.getByRole('button',{name:'关闭其他'}));
+    fireEvent.click(await screen.findByRole('button',{name:'取消'}));
+    await waitFor(()=>expect(screen.queryByRole('alertdialog')).toBeNull());
+    expect(screen.getByRole('tab',{name:/A.md/})).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:'关闭其他'}));
+    fireEvent.click(await screen.findByRole('button',{name:'保存并继续'}));
+    await waitFor(()=>expect(screen.queryByRole('tab',{name:/A.md/})).toBeNull());
+    expect(docs.get('A.md')).toBe('changed');
+    expect(screen.getByRole('tab',{name:/B.md/})).toBeTruthy();
+  });
+  it('reloads open files when the watcher reports the root directory',async()=>{
+    await mount(); await openFile();
+    docs.set('A.md', '# Agent update');
+    await change(['']);
+    expect(await screen.findByRole('heading',{name:'Agent update'})).toBeTruthy();
+  });
+  it('reconciles missed changes on focus without overwriting unsaved edits',async()=>{
+    await mount(); await openFile(); await edit();
+    docs.set('A.md', '# External update');
+    fireEvent.focus(window);
+    await waitFor(()=>expect(screen.getByLabelText('测试源码')).toHaveProperty('value','changed'));
+    await waitFor(()=>expect(screen.getByText('文件已在磁盘中发生变化')).toBeTruthy());
+  });
   it('clears missing when the same bytes reappear',async()=>{
     await mount(); await openFile(); missing.add('A.md'); await change(['A.md']);
     await screen.findByText('该文件已无法从磁盘读取。');

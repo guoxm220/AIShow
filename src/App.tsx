@@ -162,7 +162,7 @@ function initialMode(extension: string): ViewMode {
 function fileMatchesChange(tab: WorkspaceTab, paths: string[]) {
   return paths.some(
     (path) =>
-      path === tab.relativePath ||
+      path === "" || path === tab.relativePath ||
       (path.length > 0 && tab.relativePath.startsWith(`${path}/`)),
   );
 }
@@ -528,6 +528,18 @@ export default function App() {
     };
   }, [reloadChangedTabs, showError]);
 
+  useEffect(() => {
+    const reconcileOpenFiles = () => {
+      const rootIds = new Set(tabsRef.current.map((tab) => tab.rootId));
+      for (const rootId of rootIds) {
+        void reloadChangedTabs({ rootId, paths: [""], kind: "Focus" });
+      }
+      setRefreshToken((value) => value + 1);
+    };
+    window.addEventListener("focus", reconcileOpenFiles);
+    return () => window.removeEventListener("focus", reconcileOpenFiles);
+  }, [reloadChangedTabs]);
+
   const activeTab = useMemo(
     () => tabs.find((tab) => tab.id === activeTabId) ?? null,
     [activeTabId, tabs],
@@ -882,6 +894,23 @@ export default function App() {
       }
       return next;
     });
+  };
+
+  const closeOtherTabs = async () => {
+    if (!activeTabId) return;
+    const targets = tabsRef.current.filter((tab) => tab.id !== activeTabId);
+    if (!targets.length || !(await protectUnsaved(targets))) return;
+    for (const tab of targets) {
+      if (!tab.transient) continue;
+      try {
+        await releaseTransientFile(tab.rootId, tab.relativePath);
+      } catch (reason) {
+        showError(asApiError(reason).message);
+      }
+    }
+    const closedIds = new Set(targets.map((tab) => tab.id));
+    setTabs((current) => current.filter((tab) => !closedIds.has(tab.id)));
+    setActiveTabId(activeTabId);
   };
 
   const selectAdjacentTab = useCallback((direction: -1 | 1) => {
@@ -1255,6 +1284,11 @@ export default function App() {
                 );
               })}
             </div>
+            {tabs.length > 1 && activeTabId && (
+              <button className="close-other-tabs" onClick={() => void closeOtherTabs()} title="关闭除当前文件外的所有标签页">
+                关闭其他
+              </button>
+            )}
             {tabs.length > 0 && (
               <div className="tab-list-wrap">
                 <button

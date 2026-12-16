@@ -2,6 +2,8 @@
 
 AIShow 是面向 macOS 的本地内容工作台，用于查看、编辑和渲染 Agent 生成或维护的真实本地文件。
 
+项目位于 `AI合集/AIShow/`，开发与验证命令均在本目录执行。项目规则见 [AGENTS.md](AGENTS.md)，同级项目索引见 [../README.md](../README.md)。
+
 核心原则：**Local File System is the Source of Truth**。应用直接读写用户授权的文件，不把正文导入数据库，也不内置 AI Chat、Agent Runtime、MCP 或云同步。
 
 ## 当前能力
